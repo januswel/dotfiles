@@ -12,6 +12,11 @@ if [ "Darwin" = "$(uname)" ]; then
   COREUTILS_PATH=$(brew --prefix coreutils)
   export PATH="${COREUTILS_PATH}/libexec/gnubin":"${PATH}"
 
+  # terminal settings
+  EDITOR=$(brew --prefix)/bin/vim
+  export EDITOR
+  export LESS="-gj5"
+
   # mise
   eval "$(mise activate zsh)"
 
@@ -60,6 +65,9 @@ if [ "Darwin" = "$(uname)" ]; then
   export ANTHROPIC_DEFAULT_OPUS_MODEL='claude-fable-5-1'
   export ANTHROPIC_DEFAULT_SONNET_MODEL='claude-opus-5-5'
   export CLAUDE_CODE_THRIFTY_SONIC=1
+
+  # npm
+  export NPM_CONFIG_USERCONFIG="$HOME/.config/npm/npmrc"
 
   # my utilities
   export PATH=~/bin:"${PATH}"
