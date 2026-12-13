@@ -7,7 +7,7 @@ You can use these any configurations at your own risk.
 ## Setup
 
 ```sh
-./setup.sh
+./setup/symlinks.sh
 ```
 
 ## LICENSE

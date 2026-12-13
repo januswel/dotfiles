@@ -5,7 +5,7 @@
 
 set -eu
 
-dotfiles=$(cd "$(dirname "$0")" && pwd)
+dotfiles=$(cd "$(dirname "$0")/.." && pwd)
 
 # creating symlinks
 items='
@@ -21,10 +21,10 @@ bin
 .config/dircolors
 .config/npm
 .config/git
+.config/gh/config.yml
 .config/karabiner
 .config/nvim
 .config/mise
-.config/gh/config.yml
 .claude/CLAUDE.md
 '
 
