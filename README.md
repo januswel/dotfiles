@@ -7,6 +7,9 @@ You can use these any configurations at your own risk.
 ## Setup
 
 ```sh
+# clone
+cd dotfiles
+brew bundle
 ./setup/symlinks.sh
 ```
 
