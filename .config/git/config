@@ -2,6 +2,17 @@
   name = Takagi Kensuke
   email = janus.wel.3@gmail.com
 
+  signingkey = ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDUjaDCdGmwF25mOwlLZ5kBmONEyRvlXFX9oPrVBp/bQ/WRDL4Fy+U2eMBCf8yonAmy7Vr4QIVrSxgCR/6b7sVu8VqnxCyCXrZBC4TmbftlcvQgTk5TJWeuOWcUb5sGo1faVY0l9HHau47VPhsZDcGZtj+Uxj+ygLPA4tC11XjzoZ8QnluFiQNpfLxHcvE5HVg+x0BjjOpXcYPEPpSyPyyIFUVMiqWsStiJWqo3nnYzvIOJMhx/2B3cg6WablIncKYa1BSzkGW/9kxezqwQs3c+643WRAe/8ZsPrXM/vjXV2aEoRrQYSjdy1xM4iBKflUp9lWZbfHqEIvXpQmwOiIOGlA7XtUm76Aql2sOdXiJT8SQQw32krytpbKBoj5Bq9TRgm89CvOzMLldjQAyP35E9MBIDtvgO5yH8JrltkIQjLCiEhusQha/+ORTM7hl0BVQarKjA20i3ntnX0G2lmyOrrQZm2rF8kRBJjhNKrLqFmZmiYnWlfui1CUlBrx2DJQzhmkf56vp3dgUp1SSpj6WSyq+BrQgi3BgXdzz1zviSXalw3RC+qc7oDzBtofKpxDvetqRFW2IapYNCEEUtLJAL/5loqbwHFKANtArGjrFwInGrOoonKc6QoMJS8EG35FgbPbGGd+gJOTLiF3FZpRs+fCo1gcOcd9aO/IYscmbitQ==
+
+[gpg]
+  format = ssh
+
+[gpg "ssh"]
+  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+
+[commit]
+  gpgsign = true
+
 [core]
   pager = less -R
   ignorecase = false
@@ -11,6 +22,9 @@
 
 [merge]
   ff = false
+
+[rebase]
+  autoStash = true
 
 [branch]
   sort = -committerdate
@@ -68,9 +82,10 @@
   modified-files-in-this-branch = diff main HEAD --name-only
 
 [filter "karabiner"]
-	clean = jq --indent 4 'del(.machine_specific)'
+  clean = jq --indent 4 'del(.machine_specific)'
 
-[includeIf "hasconfig:remote.*.url:git@github.com:being-ish/management*"]
-  path = config-being-ish-management
-[includeIf "hasconfig:remote.*.url:https://github.com/being-ish/management*"]
-  path = config-being-ish-management
+[includeIf "hasconfig:remote.*.url:git@github.com:being-ish/**"]
+  path = ~/.config/git/being-ish
+[includeIf "hasconfig:remote.*.url:https://github.com:being-ish/**"]
+  path = ~/.config/git/being-ish
+
