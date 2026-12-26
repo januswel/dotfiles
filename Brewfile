@@ -44,7 +44,6 @@ brew "mysql-client"
 brew "diesel"
 
 # Web
-tap "cloudflare/cloudflare", trusted: true
 brew "cloudflared"
 
 # mobile
