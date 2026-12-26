@@ -86,6 +86,6 @@
 
 [includeIf "hasconfig:remote.*.url:git@github.com:being-ish/**"]
   path = ~/.config/git/being-ish
-[includeIf "hasconfig:remote.*.url:https://github.com:being-ish/**"]
+[includeIf "hasconfig:remote.*.url:https://github.com/being-ish/**"]
   path = ~/.config/git/being-ish
 
