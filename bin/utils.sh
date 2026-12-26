@@ -11,7 +11,15 @@ cc() (
 
   settings="${project_dir}/settings.json"
   if [ -f "$settings" ]; then
-    set -- --settings "$settings" "$@"
+    case "$1" in
+      remote-control|rc)
+        subcommand="$1"; shift
+        set -- "$subcommand" --settings "$settings" "$@"
+        ;;
+      *)
+        set -- --settings "$settings" "$@"
+        ;;
+    esac
   fi
 
   OP_BIOMETRIC_UNLOCK_ENABLED=true \
