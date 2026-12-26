@@ -5,6 +5,8 @@
 
 # settings for macOS
 if [ "Darwin" = "$(uname)" ]; then
+  export LANGUAGE=C
+
   # HomeBrew
   eval "$(/opt/homebrew/bin/brew shellenv)"
 
